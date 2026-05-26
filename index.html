@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.screen{
+    display:none;
+    width:100%;
+    padding:20px;
+}
+
+.active{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    width:100%;
+    max-width:350px;
+    background:rgba(255,255,255,0.15);
+    padding:30px 20px;
+    border-radius:25px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    font-size:2rem;
+    margin-bottom:15px;
+}
+
+p{
+    margin-bottom:20px;
+    line-height:1.7;
+}
+
+button{
+    border:none;
+    background:white;
+    color:#ff4f81;
+    padding:12px 24px;
+    border-radius:50px;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#percent{
+    font-size:3rem;
+    margin:20px 0;
+    font-weight:bold;
+}
+
+input[type=range]{
+    width:100%;
+}
+
+.question{
+    font-size:1.4rem;
+    margin-bottom:20px;
+}
+
+.option-btn{
+    width:100%;
+    margin-top:10px;
+}
+
+.heart{
+    position:absolute;
+    font-size:25px;
+    animation:float 4s linear forwards;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+.big-heart{
+    font-size:80px;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<div class="screen active" id="intro">
+
+<div class="card">
+    <h1>Hey Baby ❤️</h1>
+
+    <p>
+        SPECIAL GIFT FOR MY SPECIAL ONE ✨
+    </p>
+
+    <button onclick="startGame()">Start 💌</button>
+</div>
+
+</div>
+
+<!-- Love Meter -->
+<div class="screen" id="loveScreen">
+
+<div class="card">
+
+<h1>How Much Do You Love Me? 😘</h1>
+
+<div id="percent">0%</div>
+
+<input type="range" min="0" max="100" value="0" id="slider">
+
+<div style="font-size:40px;margin-top:10px;">💋</div>
+
+<button onclick="nextQuestion()">Next ❤️</button>
+
+</div>
+
+</div>
+
+<!-- Questions -->
+<div class="screen" id="questionScreen">
+
+<div class="card">
+
+<div class="question" id="questionText"></div>
+
+<button class="option-btn" onclick="next()">Yes 💖</button>
+
+<button class="option-btn" onclick="next()">Absolutely 😘</button>
+
+</div>
+
+</div>
+
+<!-- Final -->
+<div class="screen" id="finalScreen">
+
+<div class="card">
+
+<h1>Yaaay ❤️</h1>
+
+<p>
+You unlocked my whole heart 💖<br><br>
+I Love You Forever Babiee✨
+</p>
+
+<div class="big-heart">❤️</div>
+
+</div>
+
+</div>
+
+<script>
+
+const slider = document.getElementById("slider");
+const percent = document.getElementById("percent");
+
+slider.oninput = () => {
+    percent.innerText = slider.value + "%";
+}
+
+function startGame(){
+    document.getElementById("intro").classList.remove("active");
+    document.getElementById("loveScreen").classList.add("active");
+    hearts();
+}
+
+function nextQuestion(){
+    document.getElementById("loveScreen").classList.remove("active");
+    document.getElementById("questionScreen").classList.add("active");
+
+    showQuestion();
+}
+
+const questions = [
+    "Will you Be My Babiee? ❤️",
+    "Am I your favorite person? 😚",
+    "Do you miss me everyday? 🥺",
+    "Do you want to kiss me rn ? ",
+    "Can I keep your heart forever? 💖"
+];
+
+let index = 0;
+
+function showQuestion(){
+    document.getElementById("questionText").innerText = questions[index];
+}
+
+function next(){
+
+    hearts();
+
+    index++;
+
+    if(index < questions.length){
+        showQuestion();
+    }
+    else{
+        document.getElementById("questionScreen").classList.remove("active");
+        document.getElementById("finalScreen").classList.add("active");
+
+        for(let i=0;i<50;i++){
+            hearts();
+        }
+    }
+}
+
+function hearts(){
+
+    for(let i=0;i<15;i++){
+
+        const heart = document.createElement("div");
+
+        const emojis = ["❤️","💖","💋","😘"];
+
+        heart.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+
+        heart.classList.add("heart");
+
+        heart.style.left = Math.random()*window.innerWidth + "px";
+
+        heart.style.fontSize = (Math.random()*20+20)+"px";
+
+        heart.style.animationDuration = (Math.random()*3+2)+"s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },5000);
+    }
+}
+
+</script>
+
+</body>
+</html>
